@@ -1,6 +1,8 @@
+import streamlit as st
+import pandas as pd
+import joblib
 from pathlib import Path
 
-# Page configuration
 st.set_page_config(
     page_title="Titanic Survival Predictor",
     page_icon="🚢"
@@ -11,8 +13,8 @@ st.set_page_config(
 def load_model():
     model_path = Path(__file__).parent / "model.joblib"
     return joblib.load(model_path)
-model = load_model()
 
+model = load_model()
 # Application heading
 st.title("🚢 Titanic Survival Predictor")
 
