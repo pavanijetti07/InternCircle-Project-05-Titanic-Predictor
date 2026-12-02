@@ -1,7 +1,4 @@
-
-import streamlit as st
-import pandas as pd
-import joblib
+from pathlib import Path
 
 # Page configuration
 st.set_page_config(
@@ -12,8 +9,8 @@ st.set_page_config(
 # Load the trained model
 @st.cache_resource
 def load_model():
-    return joblib.load("model.joblib")
-
+    model_path = Path(__file__).parent / "model.joblib"
+    return joblib.load(model_path)
 model = load_model()
 
 # Application heading
